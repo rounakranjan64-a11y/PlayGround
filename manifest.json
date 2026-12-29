@@ -1,0 +1,14 @@
+{
+  "name": "Wild Planet: Ultimate Survival",
+  "short_name": "Wild Planet",
+  "description": "An offline island survival adventure.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101b19",
+  "theme_color": "#101b19",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
