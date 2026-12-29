@@ -53,12 +53,42 @@ for(const [x,z,r,h] of [[-22,-23,8,8],[-31,-17,6,6],[-18,-31,5,5],[23,19,7,6],[2
 for(let i=0;i<5;i++){const plank=mesh(boxGeo,woodMat,scene,8.7,terrainHeight(8.7,-2)+.32,-3+i*1.15,2.3,.22,.95);plank.rotation.y=-.12}
 // Landmark: old lighthouse on the northern cliff
 const tower=new THREE.Group();tower.position.set(-7,terrainHeight(-7,-52),-52);scene.add(tower);mesh(cylGeo,mat('#f2e7c8'),tower,0,2,0,.9,4,.9);mesh(coneGeo,mat('#d77e64'),tower,0,4.35,0,1.1,1.1,1.1);mesh(sphereGeo,mat('#ffd47a'),tower,0,4.05,.8,.34,.34,.22);
-// Player explorer: a little trailblazer with a big sunhat and backpack.
-const player=new THREE.Group();scene.add(player);const bodyMat=mat('#f1a768'),skinMat=mat('#f1c4a0'),clothMat=mat('#f6f0da'),darkMat=mat('#433b3c'),hatMat=mat('#e8b85f');
-mesh(sphereGeo,clothMat,player,0,.83,0,.48,.58,.38);mesh(sphereGeo,skinMat,player,0,1.47,0,.38,.4,.36);mesh(sphereGeo,hatMat,player,0,1.79,-.02,.62,.13,.57);mesh(cylGeo,hatMat,player,0,1.94,0,.33,.27,.33);mesh(boxGeo,mat('#78a9a0'),player,0,.82,-.37,.43,.47,.21);mesh(sphereGeo,darkMat,player,-.14,1.52,.31,.045,.055,.04);mesh(sphereGeo,darkMat,player,.14,1.52,.31,.045,.055,.04);player.position.set(0,terrainHeight(0,0),0);player.rotation.y=Math.PI;
-const creatureTypes=[{name:'Mossbit',emoji:'🌱',color:'#94c984',accent:'#f7c66a',size:1,hp:30,skill:'Sprout pop'},{name:'Pufflet',emoji:'☁️',color:'#eab4c7',accent:'#9bd6d6',size:.86,hp:24,skill:'Cotton puff'},{name:'Embercub',emoji:'🔥',color:'#f29b66',accent:'#ffe083',size:1.04,hp:38,skill:'Cinder hop'},{name:'Brookfin',emoji:'💧',color:'#79c7cf',accent:'#ffda8e',size:.9,hp:28,skill:'Bubble splash'}];
-function makeCritter(typeIndex,x,z,wild=true){const t=creatureTypes[typeIndex],g=new THREE.Group();scene.add(g);g.position.set(x,terrainHeight(x,z),z);g.scale.setScalar(t.size);const coat=mat(t.color),accent=mat(t.accent);mesh(sphereGeo,coat,g,0,.62,0,.58,.54,.49);mesh(sphereGeo,coat,g,0,1.05,.02,.4,.4,.38);mesh(sphereGeo,accent,g,-.26,1.32,0,.16,.33,.17);mesh(sphereGeo,accent,g,.26,1.32,0,.16,.33,.17);mesh(sphereGeo,darkMat,g,-.15,1.07,.35,.055,.075,.045);mesh(sphereGeo,darkMat,g,.15,1.07,.35,.055,.075,.045);mesh(sphereGeo,mat('#fffaf0'),g,-.16,1.1,.39,.02,.025,.012);mesh(sphereGeo,mat('#fffaf0'),g,.14,1.1,.39,.02,.025,.012);mesh(sphereGeo,accent,g,-.19,.27,-.1,.16,.16,.16);mesh(sphereGeo,accent,g,.19,.27,-.1,.16,.16,.16);g.userData={typeIndex,type:t,wild,hp:t.hp,maxHp:t.hp,phase:rand()*6,homeX:x,homeZ:z};return g}
+// Detailed explorer: separate head, torso, limbs, hands, boots, backpack and sun hat.
+const player=new THREE.Group();scene.add(player);
+const bodyMat=mat('#b86f4d'),skinMat=mat('#dba77d'),clothMat=mat('#f6f0da'),darkMat=mat('#433b3c'),hatMat=mat('#e8b85f'),bootMat=mat('#665348'),swordMat=mat('#d9edf0');
+mesh(boxGeo,mat('#78a9a0'),player,0,1.05,-.34,.66,.78,.24);
+mesh(sphereGeo,clothMat,player,0,1.18,0,.42,.55,.34);
+mesh(cylGeo,bodyMat,player,0,.72,0,.33,.42,.33);
+mesh(sphereGeo,skinMat,player,0,1.72,0,.34,.38,.32);
+mesh(sphereGeo,mat('#7a5944'),player,0,1.92,-.02,.37,.12,.34);
+mesh(cylGeo,hatMat,player,0,2.02,0,.32,.16,.32);
+mesh(sphereGeo,hatMat,player,0,2.12,-.02,.48,.09,.43);
+mesh(sphereGeo,darkMat,player,-.12,1.74,.28,.045,.055,.04);
+mesh(sphereGeo,darkMat,player,.14,1.74,.28,.045,.055,.04);
+const playerParts={leftArm:null,rightArm:null,leftLeg:null,rightLeg:null};
+playerParts.leftArm=mesh(cylGeo,clothMat,player,-.49,1.18,0,.13,.62,.13);playerParts.leftArm.rotation.z=.08;
+playerParts.rightArm=mesh(cylGeo,clothMat,player,.49,1.18,0,.13,.62,.13);playerParts.rightArm.rotation.z=-.08;
+mesh(sphereGeo,skinMat,player,-.52,.84,0,.12,.13,.12);mesh(sphereGeo,skinMat,player,.52,.84,0,.12,.13,.12);
+playerParts.leftLeg=mesh(cylGeo,bodyMat,player,-.19,.48,0,.16,.68,.16);playerParts.rightLeg=mesh(cylGeo,bodyMat,player,.19,.48,0,.16,.68,.16);
+mesh(boxGeo,bootMat,player,-.19,.14,.08,.25,.16,.38);mesh(boxGeo,bootMat,player,.19,.14,.08,.25,.16,.38);
+const sword=mesh(boxGeo,swordMat,player,.62,.93,.18,.07,.62,.06);sword.rotation.z=-.28;
+mesh(coneGeo,mat('#e7ad58'),player,.67,.62,.18,.13,.18,.13).rotation.z=-.28;
+player.position.set(0,terrainHeight(0,0),0);player.rotation.y=Math.PI;
+
+// Maker village: houses and three monster guardians.
+makeCritter; // ensure creature maker is available from the same section
+function makeHouse(x,z,size=1){const g=new THREE.Group();g.position.set(x,terrainHeight(x,z),z);g.rotation.y=(x+z)*.08;scene.add(g);mesh(boxGeo,mat('#eddda9'),g,0,1.1,0,3.4*size,2.2*size,2.8*size);mesh(coneGeo,mat('#b96755'),g,0,2.8*size,0,2.8*size,1.45*size,2.5*size).rotation.y=Math.PI/4;mesh(boxGeo,mat('#5b4b42'),g,0,.75,1.43*size,.8*size,1.5*size,.08);return g}
+makeHouse(-18,13,.9);makeHouse(-8,23,.95);makeHouse(2,17,.75);
+for(let i=0;i<3;i++){const flag=mesh(cylGeo,mat('#7a5b43'),scene,-14+i*7,terrainHeight(-14+i*7,20)+1.25,20,.12,2.5,.12);flag.rotation.z=i%2?-.08:.08}
+const monsters=[];
+
+const creatureTypes=[{name:'Mossbit',emoji:'🌱',color:'#94c984',accent:'#f7c66a',size:1,hp:30,skill:'Sprout pop',power:'Nature burst'},{name:'Pufflet',emoji:'☁️',color:'#eab4c7',accent:'#9bd6d6',size:.86,hp:24,skill:'Cotton puff',power:'Puff storm'},{name:'Embercub',emoji:'🔥',color:'#f29b66',accent:'#ffe083',size:1.04,hp:38,skill:'Cinder hop',power:'Fire blast'},{name:'Brookfin',emoji:'💧',color:'#79c7cf',accent:'#ffda8e',size:.9,hp:28,skill:'Bubble splash',power:'Aqua pulse'}];
+function makeCritter(typeIndex,x,z,wild=true){const t=creatureTypes[typeIndex],g=new THREE.Group();scene.add(g);g.position.set(x,terrainHeight(x,z),z);g.scale.setScalar(t.size);const coat=mat(t.color),accent=mat(t.accent);mesh(sphereGeo,coat,g,0,.62,0,.58,.54,.49);mesh(sphereGeo,coat,g,0,1.05,.02,.4,.4,.38);mesh(sphereGeo,accent,g,-.26,1.32,0,.16,.33,.17);mesh(sphereGeo,accent,g,.26,1.32,0,.16,.33,.17);mesh(sphereGeo,darkMat,g,-.15,1.07,.35,.055,.075,.045);mesh(sphereGeo,darkMat,g,.15,1.07,.35,.055,.075,.045);mesh(sphereGeo,mat('#fffaf0'),g,-.16,1.1,.39,.02,.025,.012);mesh(sphereGeo,mat('#fffaf0'),g,.14,1.1,.39,.02,.025,.012);mesh(sphereGeo,accent,g,-.19,.27,-.1,.16,.16,.16);mesh(sphereGeo,accent,g,.19,.27,-.1,.16,.16,.16); // two walking feet
+const footL=mesh(sphereGeo,accent,g,-.19,.12,-.1,.16,.13,.24),footR=mesh(sphereGeo,accent,g,.19,.12,-.1,.16,.13,.24);g.userData={typeIndex,type:t,wild,hp:t.hp,maxHp:t.hp,phase:rand()*6,homeX:x,homeZ:z,footL,footR};return g}
 const wilds=[];for(let i=0;i<18;i++){let x,z;do{x=(rand()-.5)*88;z=(rand()-.5)*82}while(Math.hypot(x,z)>48||Math.hypot(x,z)<7||Math.abs(x-9)<6);wilds.push(makeCritter(Math.floor(rand()*creatureTypes.length),x,z))}
+// Spawn village guardians after the monster factory exists.
+function makeGuardian(typeIndex,x,z){const g=makeCritter(typeIndex,x,z,false);g.userData.guardian=true;g.userData.attackTimer=2+rand()*3;wilds.push(g);return g}
+makeGuardian(2,-15,15);makeGuardian(1,-2,22);makeGuardian(3,7,17);
 let companion=null;const clockEl=document.querySelector('#clock'),dayIcon=document.querySelector('#dayicon');let health=86,wood=0,stone=0,berries=0,orbs=3,coins=0,caught=0;let dayTime=8.33,buildMode=false,joystick={x:0,y:0},keyboard={},panelMode='',toastTimer=0,battle=null;let shelters=[];const playerTarget=new THREE.Vector3(0,0,0),camOffset=new THREE.Vector3(0,11,15);camera.position.set(0,12,18);let yaw=0,pitch=.72,dragLook=false,lastPointer={x:0,y:0};
 function nearestWild(){let best=null,dist=Infinity;for(const c of wilds){if(!c.parent||!c.userData.wild)continue;const d=c.position.distanceTo(player.position);if(d<dist){best=c;dist=d}}return best?{c:best,d:dist}:null}
 function message(text){const t=document.querySelector('#toast');t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
